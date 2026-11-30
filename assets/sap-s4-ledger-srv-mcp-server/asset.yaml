@@ -1,0 +1,21 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: mcp-server
+
+metadata:
+  name: sap-s4-ledger-srv-mcp-server
+  description: Exposes SAP S/4HANA Ledger read operations as MCP tools for querying ledger balances and structure
+  version: "1.0.0"
+  translation: mcp-translation/translation.json
+  apiSpec: mcp-translation/api-spec.edmx
+
+requires:
+  - name: API_LEDGER_SRV
+    kind: api
+    ordId: sap.s4:apiResource:API_LEDGER_SRV:v1
+
+provides:
+  apis:
+    - name: sap-s4-ledger-srv-mcp-server
+      kind: mcp-server
+      ordId: customer.build:apiResource:finance-accounting-9cfc3.sap-s4-ledger-srv-mcp-server:v1

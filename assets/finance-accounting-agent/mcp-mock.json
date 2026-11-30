@@ -1,0 +1,462 @@
+{
+  "servers": {
+    "sap-s4-ledger-srv": {
+      "mcp_server_name": "sap.mcp/api_ledger_srv",
+      "description": "MCP server for SAP S/4HANA Ledger read operations — ledger balances and structure",
+      "tools": {
+        "get_metadata_api_ledger_srv": {
+          "description": "Get OData metadata of the Ledger service to discover available entities and properties.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "metadata": "<edmx:Edmx Version=\"4.0\"><edmx:DataServices><Schema Namespace=\"API_LEDGER_SRV\"><EntityType Name=\"A_LedgerType\"><Key><PropertyRef Name=\"Ledger\"/></Key><Property Name=\"Ledger\" Type=\"Edm.String\"/><Property Name=\"LedgerName\" Type=\"Edm.String\"/><Property Name=\"IsLeadingLedger\" Type=\"Edm.Boolean\"/></EntityType></Schema></edmx:DataServices></edmx:Edmx>"
+          }
+        },
+        "list_a_ledger_for_api_ledger_srv": {
+          "description": "Retrieve a list of ledgers from A_Ledger. Supports OData query options.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$top": {"type": "string", "description": "Maximum number of results"},
+              "$skip": {"type": "string", "description": "Number of results to skip"},
+              "$filter": {"type": "string", "description": "OData filter expression"},
+              "$select": {"type": "string", "description": "Comma-separated fields to return"},
+              "$orderby": {"type": "string", "description": "Sort order"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "Ledger": "0L",
+                "LedgerName": "Leading Ledger",
+                "IsLeadingLedger": true,
+                "LedgerSubledger": ""
+              },
+              {
+                "Ledger": "2L",
+                "LedgerName": "Extension Ledger (IFRS)",
+                "IsLeadingLedger": false,
+                "LedgerSubledger": ""
+              }
+            ]
+          }
+        },
+        "get_a_ledger_for_api_ledger_srv": {
+          "description": "Retrieve a single ledger entity by key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "Ledger": {"type": "string", "description": "Ledger ID (e.g. 0L)"},
+              "$select": {"type": "string", "description": "Fields to return"},
+              "$expand": {"type": "string", "description": "Navigation properties to expand"}
+            },
+            "required": ["Ledger"]
+          },
+          "mock_response": {
+            "Ledger": "0L",
+            "LedgerName": "Leading Ledger",
+            "IsLeadingLedger": true,
+            "LedgerSubledger": ""
+          }
+        },
+        "count_a_ledger_for_api_ledger_srv": {
+          "description": "Get total count of ledgers.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": {"count": 2}
+        },
+        "list_a_ledgertext_for_api_ledger_srv": {
+          "description": "Retrieve ledger text descriptions.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$top": {"type": "string"},
+              "$filter": {"type": "string"},
+              "$select": {"type": "string"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {"Ledger": "0L", "Language": "EN", "LedgerName": "Leading Ledger"}
+            ]
+          }
+        },
+        "get_a_ledgertext_for_api_ledger_srv": {
+          "description": "Retrieve a single ledger text by key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "Ledger": {"type": "string"},
+              "Language": {"type": "string"}
+            },
+            "required": ["Ledger", "Language"]
+          },
+          "mock_response": {"Ledger": "0L", "Language": "EN", "LedgerName": "Leading Ledger"}
+        },
+        "count_a_ledgertext_for_api_ledger_srv": {
+          "description": "Count ledger text entries.",
+          "input_schema": {"type": "object", "properties": {}, "required": []},
+          "mock_response": {"count": 2}
+        },
+        "list_to_text_in_a_ledger_for_api_ledger_srv": {
+          "description": "Navigate from A_Ledger to related A_LedgerText entities.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "Ledger": {"type": "string"},
+              "$top": {"type": "string"}
+            },
+            "required": ["Ledger"]
+          },
+          "mock_response": {
+            "results": [{"Ledger": "0L", "Language": "EN", "LedgerName": "Leading Ledger"}]
+          }
+        },
+        "count_to_text_in_a_ledger_for_api_ledger_srv": {
+          "description": "Count text entries for a ledger.",
+          "input_schema": {"type": "object", "properties": {"Ledger": {"type": "string"}}, "required": ["Ledger"]},
+          "mock_response": {"count": 1}
+        },
+        "get_to_ledger_in_a_ledgertext_for_api_ledger_srv": {
+          "description": "Navigate from A_LedgerText to related A_Ledger entity.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "Ledger": {"type": "string"},
+              "Language": {"type": "string"}
+            },
+            "required": ["Ledger", "Language"]
+          },
+          "mock_response": {"Ledger": "0L", "LedgerName": "Leading Ledger", "IsLeadingLedger": true}
+        }
+      }
+    },
+    "sap-s4-journalentryitembasic-srv": {
+      "mcp_server_name": "sap.mcp/api_journalentryitembasic_srv",
+      "description": "MCP server for SAP S/4HANA Journal Entry Item Basic read operations",
+      "tools": {
+        "get_metadata_api_journalentryitembasic_srv": {
+          "description": "Get OData metadata of the Journal Entry Item Basic service.",
+          "input_schema": {"type": "object", "properties": {}, "required": []},
+          "mock_response": {
+            "metadata": "<edmx:Edmx Version=\"4.0\"><edmx:DataServices><Schema Namespace=\"API_JOURNALENTRYITEMBASIC_SRV\"/></edmx:DataServices></edmx:Edmx>"
+          }
+        },
+        "list_a_journalentryitembasic_for_api_journalentryitembasic_srv": {
+          "description": "Retrieve a list of journal entry line items.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$top": {"type": "string", "description": "Max results (use 100)"},
+              "$skip": {"type": "string"},
+              "$filter": {"type": "string", "description": "e.g. CompanyCode eq '1000' and FiscalYear eq '2025'"},
+              "$select": {"type": "string"},
+              "$orderby": {"type": "string"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "CompanyCode": "1000",
+                "FiscalYear": "2025",
+                "AccountingDocument": "5100000001",
+                "AccountingDocumentItem": "001",
+                "PostingDate": "/Date(1746748800000)/",
+                "GLAccount": "400000",
+                "DebitCreditCode": "S",
+                "AmountInTransactionCurrency": "15000.00",
+                "TransactionCurrency": "USD",
+                "AmountInCompanyCodeCurrency": "15000.00",
+                "CompanyCodeCurrency": "USD",
+                "CostCenter": "CC-1000",
+                "ProfitCenter": "PC-1000",
+                "DocumentItemText": "Payroll expense Q1"
+              },
+              {
+                "CompanyCode": "1000",
+                "FiscalYear": "2025",
+                "AccountingDocument": "5100000001",
+                "AccountingDocumentItem": "002",
+                "PostingDate": "/Date(1746748800000)/",
+                "GLAccount": "200000",
+                "DebitCreditCode": "H",
+                "AmountInTransactionCurrency": "15000.00",
+                "TransactionCurrency": "USD",
+                "AmountInCompanyCodeCurrency": "15000.00",
+                "CompanyCodeCurrency": "USD",
+                "CostCenter": "",
+                "ProfitCenter": "",
+                "DocumentItemText": "Bank clearing"
+              }
+            ]
+          }
+        },
+        "get_a_journalentryitembasic_for_api_journalentryitembasic_srv": {
+          "description": "Retrieve a single journal entry line item by key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "CompanyCode": {"type": "string"},
+              "FiscalYear": {"type": "string"},
+              "AccountingDocument": {"type": "string"},
+              "AccountingDocumentItem": {"type": "string"},
+              "Ledger": {"type": "string"}
+            },
+            "required": ["CompanyCode", "FiscalYear", "AccountingDocument", "AccountingDocumentItem", "Ledger"]
+          },
+          "mock_response": {
+            "CompanyCode": "1000",
+            "FiscalYear": "2025",
+            "AccountingDocument": "5100000001",
+            "AccountingDocumentItem": "001",
+            "PostingDate": "/Date(1746748800000)/",
+            "GLAccount": "400000",
+            "DebitCreditCode": "S",
+            "AmountInTransactionCurrency": "15000.00",
+            "TransactionCurrency": "USD"
+          }
+        },
+        "count_a_journalentryitembasic_for_api_journalentryitembasic_srv": {
+          "description": "Count journal entry line items matching a filter.",
+          "input_schema": {"type": "object", "properties": {"$filter": {"type": "string"}}, "required": []},
+          "mock_response": {"count": 42}
+        },
+        "list_a_companycode_for_api_journalentryitembasic_srv": {
+          "description": "List company codes available in the Journal Entry Item service.",
+          "input_schema": {"type": "object", "properties": {"$top": {"type": "string"}, "$filter": {"type": "string"}}, "required": []},
+          "mock_response": {
+            "results": [
+              {"CompanyCode": "1000", "CompanyCodeName": "ACME Corp US", "Currency": "USD", "Country": "US"},
+              {"CompanyCode": "2000", "CompanyCodeName": "ACME Corp DE", "Currency": "EUR", "Country": "DE"}
+            ]
+          }
+        },
+        "get_a_companycode_for_api_journalentryitembasic_srv": {
+          "description": "Get a single company code.",
+          "input_schema": {"type": "object", "properties": {"CompanyCode": {"type": "string"}}, "required": ["CompanyCode"]},
+          "mock_response": {"CompanyCode": "1000", "CompanyCodeName": "ACME Corp US", "Currency": "USD"}
+        },
+        "count_a_companycode_for_api_journalentryitembasic_srv": {
+          "description": "Count company codes.",
+          "input_schema": {"type": "object", "properties": {}, "required": []},
+          "mock_response": {"count": 2}
+        },
+        "list_a_costcenter_for_api_journalentryitembasic_srv": {
+          "description": "List cost centers.",
+          "input_schema": {"type": "object", "properties": {"$filter": {"type": "string"}, "$top": {"type": "string"}}, "required": []},
+          "mock_response": {
+            "results": [
+              {"CostCenter": "CC-1000", "ControllingArea": "A000", "CostCenterName": "Corporate IT"},
+              {"CostCenter": "CC-2000", "ControllingArea": "A000", "CostCenterName": "Finance"}
+            ]
+          }
+        },
+        "get_a_costcenter_for_api_journalentryitembasic_srv": {
+          "description": "Get a single cost center.",
+          "input_schema": {"type": "object", "properties": {"CostCenter": {"type": "string"}, "ControllingArea": {"type": "string"}}, "required": ["CostCenter", "ControllingArea"]},
+          "mock_response": {"CostCenter": "CC-1000", "ControllingArea": "A000", "CostCenterName": "Corporate IT"}
+        },
+        "count_a_costcenter_for_api_journalentryitembasic_srv": {
+          "description": "Count cost centers.",
+          "input_schema": {"type": "object", "properties": {}, "required": []},
+          "mock_response": {"count": 5}
+        },
+        "list_a_glaccountinchartofaccounts": {
+          "description": "List GL accounts in chart of accounts.",
+          "input_schema": {"type": "object", "properties": {"$filter": {"type": "string"}, "$top": {"type": "string"}}, "required": []},
+          "mock_response": {
+            "results": [
+              {"GLAccount": "400000", "ChartOfAccounts": "CAUS", "GLAccountName": "Payroll Expenses"},
+              {"GLAccount": "200000", "ChartOfAccounts": "CAUS", "GLAccountName": "Bank Clearing"}
+            ]
+          }
+        },
+        "get_a_glaccountinchartofaccounts": {
+          "description": "Get a single GL account.",
+          "input_schema": {"type": "object", "properties": {"GLAccount": {"type": "string"}, "ChartOfAccounts": {"type": "string"}}, "required": ["GLAccount", "ChartOfAccounts"]},
+          "mock_response": {"GLAccount": "400000", "ChartOfAccounts": "CAUS", "GLAccountName": "Payroll Expenses"}
+        },
+        "count_a_glaccountinchartofaccounts": {
+          "description": "Count GL accounts.",
+          "input_schema": {"type": "object", "properties": {}, "required": []},
+          "mock_response": {"count": 250}
+        },
+        "list_a_profitcenter_for_api_journalentryitembasic_srv": {
+          "description": "List profit centers.",
+          "input_schema": {"type": "object", "properties": {"$filter": {"type": "string"}, "$top": {"type": "string"}}, "required": []},
+          "mock_response": {
+            "results": [
+              {"ProfitCenter": "PC-1000", "ControllingArea": "A000", "ProfitCenterName": "North America"},
+              {"ProfitCenter": "PC-2000", "ControllingArea": "A000", "ProfitCenterName": "Europe"}
+            ]
+          }
+        },
+        "get_a_profitcenter_for_api_journalentryitembasic_srv": {
+          "description": "Get a single profit center.",
+          "input_schema": {"type": "object", "properties": {"ProfitCenter": {"type": "string"}, "ControllingArea": {"type": "string"}}, "required": ["ProfitCenter", "ControllingArea"]},
+          "mock_response": {"ProfitCenter": "PC-1000", "ControllingArea": "A000", "ProfitCenterName": "North America"}
+        },
+        "count_a_profitcenter_for_api_journalentryitembasic_srv": {
+          "description": "Count profit centers.",
+          "input_schema": {"type": "object", "properties": {}, "required": []},
+          "mock_response": {"count": 3}
+        },
+        "get_to_companycode_in_a_journalentryitembasic": {
+          "description": "Navigate from journal entry item to its company code.",
+          "input_schema": {"type": "object", "properties": {"AccountingDocument": {"type": "string"}, "CompanyCode": {"type": "string"}, "FiscalYear": {"type": "string"}}, "required": ["AccountingDocument", "CompanyCode", "FiscalYear"]},
+          "mock_response": {"CompanyCode": "1000", "CompanyCodeName": "ACME Corp US", "Currency": "USD"}
+        },
+        "get_to_currentcostcenter_in_a_journalentryitembasic": {
+          "description": "Navigate from journal entry item to its current cost center.",
+          "input_schema": {"type": "object", "properties": {"AccountingDocument": {"type": "string"}, "CompanyCode": {"type": "string"}, "FiscalYear": {"type": "string"}}, "required": ["AccountingDocument", "CompanyCode", "FiscalYear"]},
+          "mock_response": {"CostCenter": "CC-1000", "ControllingArea": "A000", "CostCenterName": "Corporate IT"}
+        },
+        "get_to_currentprofitcenter_in_a_journalentryitembasic": {
+          "description": "Navigate from journal entry item to its current profit center.",
+          "input_schema": {"type": "object", "properties": {"AccountingDocument": {"type": "string"}, "CompanyCode": {"type": "string"}, "FiscalYear": {"type": "string"}}, "required": ["AccountingDocument", "CompanyCode", "FiscalYear"]},
+          "mock_response": {"ProfitCenter": "PC-1000", "ControllingArea": "A000", "ProfitCenterName": "North America"}
+        },
+        "get_to_glaccountinchartofaccounts_in_a_journalentryitembasic": {
+          "description": "Navigate from journal entry item to its GL account.",
+          "input_schema": {"type": "object", "properties": {"AccountingDocument": {"type": "string"}, "CompanyCode": {"type": "string"}, "FiscalYear": {"type": "string"}}, "required": ["AccountingDocument", "CompanyCode", "FiscalYear"]},
+          "mock_response": {"GLAccount": "400000", "ChartOfAccounts": "CAUS", "GLAccountName": "Payroll Expenses"}
+        },
+        "aggregate_a_journalentryitembasic": {
+          "description": "Aggregate journal entry items (sum amounts by dimension).",
+          "input_schema": {"type": "object", "properties": {"$apply": {"type": "string"}, "$filter": {"type": "string"}}, "required": []},
+          "mock_response": {
+            "results": [
+              {"GLAccount": "400000", "TotalAmount": "45000.00", "Currency": "USD", "ItemCount": 3}
+            ]
+          }
+        }
+      }
+    },
+    "sap-s4-oplacctgdocitemcube-srv": {
+      "mcp_server_name": "sap.mcp/api_oplacctgdocitemcube_srv",
+      "description": "MCP server for SAP S/4HANA Accounting Document read operations",
+      "tools": {
+        "get_metadata_api_oplacctgdocitemcube_srv": {
+          "description": "Get OData metadata of the Accounting Document Item Cube service.",
+          "input_schema": {"type": "object", "properties": {}, "required": []},
+          "mock_response": {
+            "metadata": "<edmx:Edmx Version=\"4.0\"><edmx:DataServices><Schema Namespace=\"API_OPLACCTGDOCITEMCUBE_SRV\"/></edmx:DataServices></edmx:Edmx>"
+          }
+        },
+        "lis": {
+          "description": "Retrieve a list of accounting document items from the OplAcctgDocItemCube.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$top": {"type": "string", "description": "Max results (use 100)"},
+              "$skip": {"type": "string"},
+              "$filter": {"type": "string", "description": "e.g. CompanyCode eq '1000' and FiscalYear eq '2025'"},
+              "$select": {"type": "string"},
+              "$orderby": {"type": "string"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "CompanyCode": "1000",
+                "FiscalYear": "2025",
+                "AccountingDocument": "1800000001",
+                "AccountingDocumentItem": "001",
+                "PostingDate": "/Date(1746748800000)/",
+                "AccountingDocumentType": "KR",
+                "GLAccount": "160000",
+                "Supplier": "VENDOR-1001",
+                "AmountInTransactionCurrency": "25000.00",
+                "TransactionCurrency": "USD",
+                "IsOpenItem": true,
+                "NetPaymentDueDate": "/Date(1748044800000)/",
+                "DunningLevel": "0",
+                "DocumentReferenceID": "INV-2025-001"
+              },
+              {
+                "CompanyCode": "1000",
+                "FiscalYear": "2025",
+                "AccountingDocument": "1800000002",
+                "AccountingDocumentItem": "001",
+                "PostingDate": "/Date(1746230400000)/",
+                "AccountingDocumentType": "DR",
+                "GLAccount": "140000",
+                "Customer": "CUST-5001",
+                "AmountInTransactionCurrency": "8500.00",
+                "TransactionCurrency": "USD",
+                "IsOpenItem": true,
+                "NetPaymentDueDate": "/Date(1745020800000)/",
+                "DunningLevel": "1",
+                "DocumentReferenceID": "INV-C-2025-042"
+              }
+            ]
+          }
+        },
+        "ge": {
+          "description": "Retrieve a single accounting document item by key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "CompanyCode": {"type": "string"},
+              "FiscalYear": {"type": "string"},
+              "AccountingDocument": {"type": "string"},
+              "AccountingDocumentItem": {"type": "string"},
+              "Ledger": {"type": "string"}
+            },
+            "required": ["CompanyCode", "FiscalYear", "AccountingDocument", "AccountingDocumentItem", "Ledger"]
+          },
+          "mock_response": {
+            "CompanyCode": "1000",
+            "FiscalYear": "2025",
+            "AccountingDocument": "1800000001",
+            "AccountingDocumentItem": "001",
+            "PostingDate": "/Date(1746748800000)/",
+            "AccountingDocumentType": "KR",
+            "GLAccount": "160000",
+            "Supplier": "VENDOR-1001",
+            "AmountInTransactionCurrency": "25000.00",
+            "TransactionCurrency": "USD",
+            "IsOpenItem": true
+          }
+        },
+        "coun": {
+          "description": "Count accounting document items matching a filter.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": {"count": 156}
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "finance-accounting-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 3,
+    "total_tools": 35,
+    "generated_from": [
+      "assets/sap-s4-ledger-srv-mcp-server/mcp-translation/translation.json",
+      "assets/sap-s4-journalentryitembasic-srv-mcp-server/mcp-translation/translation.json",
+      "assets/sap-s4-oplacctgdocitemcube-srv-mcp-server/mcp-translation/translation.json"
+    ],
+    "generation_date": "2026-11-15"
+  }
+}
