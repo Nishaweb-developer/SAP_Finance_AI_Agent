@@ -104,8 +104,7 @@ Configuration for prompt injection protection (environment variables, defaults, 
 ## Demo videos
 
 - Demo video: https://youtu.be/dPnIrQFBNZM
-- Agent creation: _add link_
-- Test run: _add link_
+
 
 ## Status
 
