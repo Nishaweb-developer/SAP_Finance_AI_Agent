@@ -33,6 +33,8 @@ M1 API ready → M2 NL query → M3 open items → M4 close status → M5 deploy
 ├── intent.md                         # Business intent, goals, and fit-gap analysis
 ├── product-requirements-document.md  # Full PRD
 ├── solution.yaml                     # Solution manifest (lists the assets below)
+├── docs/
+│   └── screenshots/                  # Screenshots used in this README
 ├── specification/
 │   ├── specification.md              # Agent specification
 │   ├── guidelines*.md                # Build guidelines (agent, MCP, Python, skills)
@@ -84,6 +86,20 @@ Configuration for prompt injection protection (environment variables, defaults, 
 
 - Credentials are never committed. Keep them in `.env`, which is git-ignored.
 - Tool results are scanned for prompt injection before they reach the model. Pattern-based detection is on by default, and LLM-based detection is optional.
+
+## Screenshots
+
+**1. Intent summary.** The business intent, capabilities, and milestones in the solution builder.
+![Intent summary](docs/screenshots/Finance_SAP_AI_Agent_Screenshot_01.png)
+
+**2. Project file tree.** The agent, the three SAP MCP servers, and the specification files.
+![Project file tree](docs/screenshots/Finance_SAP_AI_Agent_Screenshot_02.png)
+
+**3. Testing overview.** 175 tests run, 175 passed, 0 failed, 83.7% coverage, 100% score.
+![Testing overview](docs/screenshots/Finance_SAP_AI_Agent_Screenshot_03.png)
+
+**4. MCP server tools.** The 21 tools exposed by the journal entry item MCP server.
+![MCP server tools](docs/screenshots/Finance_SAP_AI_Agent_Screenshot_04.png)
 
 ## Demo videos
 
